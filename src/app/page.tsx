@@ -1,9 +1,11 @@
 import {
   ClipboardCheck,
+  MessageCircle,
   Stethoscope,
   Syringe,
 } from 'lucide-react';
 
+import { Chatbot } from '@/components/features/chatbot';
 import { HealthQuery } from '@/components/features/health-query';
 import { OutbreakAlerts } from '@/components/features/outbreak-alerts';
 import { SmsInfo } from '@/components/features/sms-info';
@@ -20,7 +22,7 @@ export default function Home() {
         <div className="grid gap-8 lg:grid-cols-3 lg:gap-12">
           <div className="lg:col-span-2">
             <Tabs defaultValue="symptom-checker" className="w-full">
-              <TabsList className="grid w-full grid-cols-3 bg-secondary/50">
+              <TabsList className="grid w-full grid-cols-4 bg-secondary/50">
                 <TabsTrigger value="symptom-checker">
                   <Stethoscope className="mr-2 h-4 w-4" />
                   Symptom Checker
@@ -33,6 +35,10 @@ export default function Home() {
                   <Syringe className="mr-2 h-4 w-4" />
                   Vaccine Schedule
                 </TabsTrigger>
+                <TabsTrigger value="chatbot">
+                  <MessageCircle className="mr-2 h-4 w-4" />
+                  Chatbot
+                </TabsTrigger>
               </TabsList>
               <TabsContent value="symptom-checker" className="mt-6">
                 <SymptomChecker />
@@ -42,6 +48,9 @@ export default function Home() {
               </TabsContent>
               <TabsContent value="vaccination-schedule" className="mt-6">
                 <VaccinationSchedule />
+              </TabsContent>
+              <TabsContent value="chatbot" className="mt-6">
+                <Chatbot />
               </TabsContent>
             </Tabs>
           </div>
